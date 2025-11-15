@@ -1,0 +1,87 @@
+{% extends "questions/base.html" %}
+{% load static%} 
+
+{% block header %} {{block.super}}  {% endblock %}
+
+
+            {% block content %}
+
+            <style>
+            .questions__root { 
+                display: flex; 
+                gap: 16px; 
+                padding: 16px 0; 
+            }
+
+            .questions__aside { 
+                flex: 0 0 56px;
+                text-align: center; 
+            }
+
+            .questions__input { 
+                width: 48px; 
+                text-align: center; 
+            }
+
+            .questions__header { 
+                display: block; 
+                font-size: 22px; 
+                line-height: 1.2; 
+                margin-bottom: 6px; 
+            }
+
+            </style>
+            
+                <div class="questions__title"> 
+                    <h2> Tag: {{ tag }}</h2>
+                    <a class="text-decoration-none" href="{% url 'questions:top-questions' %}"> Hot Question</a>
+                </div>
+                <div class="questions__content">
+                    {% if questions_page %}
+                    {% for q in questions_page %}
+                    <div class="questions__root">
+                        <div class="questions__aside"> 
+                            <img src="{% static 'questions/img/user_avatar.png' %}" alt="avatar" class="questions__image">
+                            <input class="questions__input" type="number" value="{{ q.likes_count|default:q.likes.count }}">
+                        </div>
+                        <div class="question">
+                            <a href="{% url 'questions:single-question' pk=q.id %}" class="questions__header"> {{ q.title }} </a>
+                            <p class="questions__discription">
+                                {{ q.text|truncatewords:20 }}
+                            </p>
+                            <div class="questions__footer">
+                                <a href="{% url 'questions:single-question' pk=q.id %}#answers" class="questions__answers text-decoration-none"> Answers: {{ q.answers_count|default:q.answers.count }} </a>
+                                <div class="questions__tags">
+                                    <span class="questions__subtitle">Tags:</span>
+                                    <div class="questions__tags__list">
+                                        {% for t in q.tags.all %}
+                                            <a class="tag text-decoration-none" href="{% url 'questions:tag' tag=t.name %} "> {{ t.name }} </a>
+                                        {% empty %}
+                                            <span class="text-muted">no tags</span>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    {% else %}
+                    <h4> По тегу «{{ tag }}» ничего не найдено.</h4>
+                    {% endif %}
+                </div>
+                {% if questions_page.paginator.num_pages > 1 %}
+                <div class="questions__pagination">
+                    {% if questions_page.has_previous %}
+                    <a href="{% url 'questions:tag' tag=tag %}?page=1" class="d-inline-flex align-items-center justify-content-center border rounded-2 text-decoration-none text-body fw-medium" style="width:36px;height:36px;"> 1 </a>
+                    <a href="{% url 'questions:tag' tag=tag %}?page={{ questions_page.previous_page_number }}" class="d-inline-flex align-items-center justify-content-center border rounded-2 text-decoration-none text-body fw-medium" style="width:36px;height:36px;"> « </a>
+                    {% endif %}
+                    
+                    <a href="#" class="d-inline-flex align-items-center justify-content-center border rounded-2 text-decoration-none text-body" style="width:36px;height:36px;">{{ questions_page.number }}</a>
+                    
+                    {% if questions_page.has_next %}
+                    <a href="{% url 'questions:tag' tag=tag %}?page={{ questions_page.next_page_number }}" class="d-inline-flex align-items-center justify-content-center border rounded-2 text-decoration-none text-body fw-medium" style="width:36px;height:36px;"> » </a>
+                    <a href="{% url 'questions:tag' tag=tag %}?page={{ questions_page.paginator.num_pages }}" class="d-inline-flex align-items-center justify-content-center border rounded-2 text-decoration-none text-body fw-medium" style="width:36px;height:36px;"> {{ questions_page.paginator.num_pages }} </a>
+                    {% endif %}
+                </div>
+                {% endif %}
+            {% endblock %}

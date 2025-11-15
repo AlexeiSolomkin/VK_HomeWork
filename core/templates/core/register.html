@@ -1,0 +1,57 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block content %}
+    <style>
+
+        .main__register{
+            display: flex;
+            flex-direction: column;
+            margin-left: 10px;
+            margin-top: 20px
+        }
+
+        .warning{
+            color: red;
+        }
+
+        .register__field{
+            display: grid;
+            grid-template-columns: 160px minmax(0, 400px);
+            gap: 10px;
+            padding: 10px;
+        }
+
+    </style>
+
+    <div class="main__register">
+        <h3 class=""> Register </h3>
+        <p class="warning"> Sorry, this email address already registred </p>
+        <div class="register__field">
+
+            <p class="side__text">Login:</p>
+            <input type="text" placeholder="ivan_ivanov">
+
+            <p class="side__text">Email:</p>
+            <input type="text" placeholder="ivan_ivanov@gmail.com">
+
+            <p class="side__text">NickName:</p>
+            <input type="text" placeholder="Ivanchegg228">
+            
+            <p class="side__text">Password:</p>
+            <input type="text" placeholder="123456789">
+            
+            <p class="side__text">Repeat password:</p>
+            <input type="text" placeholder="123456789">
+
+            <p class="side__text">Upload avatar:</p>
+            <p> ДОБАВИТЬ ПУТЬ </p>
+            <button class="btn btn-primary"> Choose </button>
+
+            <div class="actions">
+                <button class="btn btn-primary"> Register! </button>
+            </div>
+        </div>
+
+    </div>
+{% endblock %}

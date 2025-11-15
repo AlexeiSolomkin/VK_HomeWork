@@ -1,0 +1,52 @@
+{% extends "questions/base.html" %}
+{% load static %} 
+
+{% block content %}
+
+<style>
+
+    .main__question{
+        display: grid;
+        grid-template-columns: 60px minmax(0, 1fr);
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .title{
+        grid-column: 1/-1;
+        text-align: center;
+        margin-bottom: 10px;
+    }
+
+    .main__question .side__text{
+        justify-content: start;
+        margin-left: 5px;
+    }
+
+    .main__question input, .main__question textarea{
+        width: 80%;
+    }
+
+    .main__question .actions{
+        grid-column: 2; 
+    }
+
+</style>
+
+<div class="main__question">
+    <h2 class="title" >New Question</h2>
+
+    <p class="side__text">Title:</p>
+    <input type="text" placeholder="How to build a moon park?">
+
+    <p class="side__text">Text:</p>
+    <textarea rows="6" placeholder="Really, how? Have no idea about it..."></textarea>
+
+    <p class="side__text">Tags:</p>
+    <input type="text" placeholder="moon, park, puzzle">
+
+    <div class="actions">
+        <button class="btn btn-primary ">Ask!</button>
+    </div>
+
+{% endblock %}

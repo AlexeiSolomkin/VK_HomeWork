@@ -1,0 +1,45 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block content %}
+    <style>
+
+        .main__login{
+            display: flex;
+            flex-direction: column;
+            margin-left: 10px;
+            margin-top: 20px
+        }
+
+        .warning{
+            color: red;
+        }
+
+        .login__field{
+            display: grid;
+            grid-template-columns: 160px minmax(0, 400px);
+            gap: 10px;
+            padding: 10px;
+        }
+
+    </style>
+
+    <div class="main__login">
+        <h3 class=""> Log In </h3>
+        <p class="warning"> Sorry, wrong password! </p>
+        <div class="login__field">
+
+            <p class="side__text">Login:</p>
+            <input type="text" placeholder="ivan_ivanov">
+
+            <p class="side__text">Password:</p>
+            <input type="text" placeholder="123456789">
+            
+            <div class="actions">
+                <button class="btn btn-primary"> Log in! </button>
+            </div>
+            <a class="text-decoration-none" href="{% url 'core:register'%}">Create new account </a>
+        </div>
+
+    </div>
+{% endblock %}

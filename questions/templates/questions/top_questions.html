@@ -1,0 +1,54 @@
+{% extends "questions/base.html" %}
+{% load static%} 
+
+            {% block content %}
+                <div class="questions__title"> 
+                    <h2> Top Questions</h2>
+                </div>
+                <div class="questions__content">
+                    {% for q in questions_page %}
+                    <div class="questions__root">
+                        <div class="questions__aside"> 
+                            <img src="{% static 'questions/img/user_avatar.png' %}" alt="avatar" class="questions__image">
+                            <input class="questions__input" type="number" value="{{q.likes_count|default:q.likes.count}}">
+                        </div>
+                        <div class="question">
+                            <a href="{% url 'questions:single-question' pk=q.id %}" class="questions__header"> {{ q.title}} </a>
+                            <p class="questions__discription">
+                                {{ q.text|truncatewords:20}}
+                            </p>
+                            <div class="questions__footer">
+                                <a href="{% url 'questions:single-question' pk=q.id %}#answers" class="questions__answers text-decoration-none"> Answers: {{q.answers_count|default:q.answers.count}} </a>
+                                <div class="questions__tags">
+                                    <span class="questions__subtitle">Tags:</span>
+                                    <div class="questions__tags__list">
+                                        {% for t in q.tags.all %}
+                                            <a class="tag text-decoration-none" href="{% url 'questions:tag' tag=t.name %} "> {{ t.name }} </a>
+                                        {% empty %}
+                                            <span class="text-muted">no tags</span>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% empty %}
+                        <p>Нет вопросов.</p>
+                    {% endfor %}
+                </div>
+
+                <div class="questions__pagination">
+                    {% if questions_page.has_previous %}
+                    <a href="{% url 'questions:top-questions' %}?page=1" class="d-inline-flex align-items-center justify-content-center border rounded-2 text-decoration-none text-body fw-medium" style="width:36px;height:36px;"> 1 </a>
+                    <a href="{% url 'questions:top-questions' %}?page={{ questions_page.previous_page_number }}" class="d-inline-flex align-items-center justify-content-center border rounded-2 text-decoration-none text-body fw-medium" style="width:36px;height:36px;"> « </a>
+                    {% endif %}
+                    
+                    <a href="#" class="d-inline-flex align-items-center justify-content-center border rounded-2 text-decoration-none text-body" style="width:36px;height:36px;">{{ questions_page.number }}</a>
+                    
+                    {% if questions_page.has_next %}
+                    <a href="{% url 'questions:top-questions' %}?page={{ questions_page.next_page_number }}" class="d-inline-flex align-items-center justify-content-center border rounded-2 text-decoration-none text-body fw-medium" style="width:36px;height:36px;"> » </a>
+                    <a href="{% url 'questions:top-questions' %}?page={{ questions_page.paginator.num_pages }}" class="d-inline-flex align-items-center justify-content-center border rounded-2 text-decoration-none text-body fw-medium" style="width:36px;height:36px;"> {{ questions_page.paginator.num_pages }} </a>
+                    {% endif %}
+                </div>
+            </section>
+            {% endblock %}

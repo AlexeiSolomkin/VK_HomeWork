@@ -1,0 +1,151 @@
+{% extends "questions/base.html" %}
+{% load static %} 
+{% block content %}
+
+<style>
+ 
+    .q__page {
+      max-width: 860px;
+      margin: 0 24px;
+    }
+
+    .q__title {
+      margin: 6px 0 12px;
+    }
+
+    .post {
+      display: grid;
+      grid-template-columns: 70px 1fr; 
+      gap: 12px;
+    }
+
+    .left {
+      display: grid;
+      grid-template-rows: 64px auto;
+      align-content: start;
+      gap: 10px;
+      width: 70px;
+    }
+
+    .avatar {
+      width: 50px;
+      height: 50px;
+      border: 2px solid #222;
+      border-radius: 4px;
+      align-self: center;
+    }
+
+    .content {
+      border: 1px solid #222;
+      border-radius: 4px;
+      padding: 12px 14px;
+      background: #fff;
+    }
+
+    .content__question {
+      border: none;
+      padding: 0;
+      background: transparent;
+    }
+
+    .q__text {
+      margin: 8px 0 12px;
+      line-height: 1.45;
+    }
+
+    .hr {
+      height: 2px;
+      background: #222;
+      opacity: .2; /* прозрачность */
+      margin: 16px 0;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .tags .label{ 
+      margin-right: 6px;
+    }
+
+    .answers {
+      display: grid;
+      gap: 14px;
+      margin: 10px 0 18px;
+    }
+
+    .answer__footer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .answer__form {
+      margin-top: 10px;
+    }
+
+    .answer__form textarea {
+      width: 100%;
+      min-height: 140px;
+      border: 1px solid #222;
+      border-radius: 4px;
+      padding: 10px 12px;
+      background: #fff;
+    }
+
+</style>
+
+<div class="q__page">
+
+    <div class="post ">
+        <div class="left">
+            <img src="{% static 'questions/img/user_avatar.png' %}" alt="profile picture" class="avatar">
+            <input class="questions__input" type="number" value="{{question.likes.count}}">
+        </div>
+        <div class="content content__question">
+            <h2 class="q__title"> {{ questions_page.title }} </h2>
+            <div class="q__text"> {{ question.text|linebreaksbr }} </div>
+            <div class="tags">
+                <span class="label">Tags:</span>
+                {% for t in question.tags.all %}
+                    <a class="tag text-decoration-none" href="{% url 'questions:tag' tag=t.name %} "> {{ t.name }} </a>
+                {% empty %}
+                    <span class="text-muted">no tags</span>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <div class="hr"></div>
+    <h3 id="answers">Answers ({{ answers_page.paginator.count }})</h3>
+    {% for a in answers_page %}
+    <div class="post">
+        <div class="left">
+            <img src="{% static 'questions/img/user_avatar.png' %}" alt="profile picture" class="avatar">
+            <input class="questions__input" type="number" value="{{ a.likes.count }}">
+        </div>
+        <div class="content">
+            <div class="meta">
+            <strong>{{ a.author }}</strong>
+            <span class="text-muted">{{ a.created_at|date:"Y-m-d H:i" }}</span>
+            </div>
+            <div class="q__text">{{ a.text|linebreaksbr }}</div>
+        </div>
+    </div>
+    <div class="hr"></div>
+    {% empty %}
+        <p>No answers yet.</p>
+    {% endfor %}
+
+    <form class="answer__form" method="post">
+        <textarea name="text" placeholder="Enter your answer here..."></textarea>
+        <div class="mt-2">
+            <button class="btn btn-primary mb-2">Answer</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

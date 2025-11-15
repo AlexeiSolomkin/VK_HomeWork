@@ -1,0 +1,57 @@
+# Created by venv; see https://docs.python.org/3/library/venv.html
+# OS/IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+#Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+
+#Виртуальные окружения
+.venv/
+.venv-mac
+venv/
+env/
+ENV/
+*.venv
+
+#Пакеты/сборки
+dist/
+build/
+*.egg-info/
+*.egg
+
+#Django
+#локальная SQLite (даже если сейчас MySQL, файл может появиться)
+db.sqlite3
+db.sqlite3-journal
+
+#медиа (загружаемые пользователями файлы)
+media/
+
+#собранные статики (результат collectstatic)
+staticfiles/
+static_root/
+collectstatic/
+
+#логи/кеши/тесты
+*.log
+logs/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+
+#Конфиги окружения
+.env
+.env.*
+!.env.example
