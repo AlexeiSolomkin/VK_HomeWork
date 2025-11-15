@@ -217,8 +217,7 @@ def questions_by_tag(request, tag): # вопросы по тегу
     return render(request, 'questions/tag.html', {'tag': tag_obj.name, 'questions_page': page_obj})
 
 def question_detail(request, pk): # страница одного вопроса + список ответов
-    q = get_object_or_404(Question.objects.select_related('author').prefetch_related('tags'),pk=pk
-    )
+    q = get_object_or_404(Question.objects.select_related('author').prefetch_related('tags'),pk=pk)
     # пагинация ответов
     answers_qs = q.answers.select_related('author').order_by('created_at')
     answers_page = paginate(request, answers_qs, per_page=20, page_param='apage')

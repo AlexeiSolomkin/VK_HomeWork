@@ -27,3 +27,6 @@ urlpatterns = [
     path('questions/', include('questions.urls', namespace ='questions')),
     path('core/', include('core.urls', namespace ='core')),
 ] + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
+
+if settings.DEBUG:
+    urlpatterns += [path('__debug__/', include('debug_toolbar.urls'))]

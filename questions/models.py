@@ -8,7 +8,7 @@ User = settings.AUTH_USER_MODEL  # встроенный пользователь
 class Profile(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='profile', verbose_name='Пользователь')
     avatar = models.ImageField(upload_to='avatars/', blank=True, null=True, verbose_name='Аватарка')
-    description = models.TextField(blank=True, verbose_name='Описание профиля')
+    description = models.TextField(max_length=100, blank=True, verbose_name='Описание профиля')
     created_at = models.DateTimeField(auto_now_add=True, db_index=True, verbose_name='Дата регистрации')
     
     class Meta:
@@ -43,7 +43,7 @@ class Question(models.Model):
 class Answer(models.Model):
     question = models.ForeignKey(Question, on_delete=models.CASCADE, related_name='answers', verbose_name='Вопрос')
     author = models.ForeignKey(User, on_delete=models.PROTECT, related_name='answers', verbose_name='Автор')
-    text = models.TextField(verbose_name='Текст')
+    text = models.TextField(max_length=100, verbose_name='Текст')
     created_at = models.DateTimeField(auto_now_add=True, db_index=True, verbose_name='Дата создания')
     is_active = models.BooleanField(default=True, verbose_name='Активно?')
     
