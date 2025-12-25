@@ -1,104 +1,11 @@
 {% extends "questions/base.html" %}
 {% load static %} 
+{% block title %}Question {{ question.id}} — {{ block.super }}{% endblock %}
+{% block extra_styles %}
+<link rel="stylesheet" href="{% static 'questions/css/question.css' %}">
+{% endblock %}
+
 {% block content %}
-
-<style>
- 
-    .q__page {
-      max-width: 860px;
-      margin: 0 24px;
-    }
-
-    .q__title {
-      margin: 6px 0 12px;
-    }
-
-    .post {
-      display: grid;
-      grid-template-columns: 70px 1fr; 
-      gap: 12px;
-    }
-
-    .left {
-      display: grid;
-      grid-template-rows: 64px auto;
-      align-content: start;
-      gap: 10px;
-      width: 70px;
-    }
-
-    .avatar {
-      width: 50px;
-      height: 50px;
-      border: 2px solid #222;
-      border-radius: 4px;
-      align-self: center;
-    }
-
-    .content {
-      border: 1px solid #222;
-      border-radius: 4px;
-      padding: 12px 14px;
-      background: #fff;
-    }
-
-    .content__question {
-      border: none;
-      padding: 0;
-      background: transparent;
-    }
-
-    .q__text {
-      margin: 8px 0 12px;
-      line-height: 1.45;
-    }
-
-    .hr {
-      height: 2px;
-      background: #222;
-      opacity: .2; /* прозрачность */
-      margin: 16px 0;
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .tags .label{ 
-      margin-right: 6px;
-    }
-
-    .answers {
-      display: grid;
-      gap: 14px;
-      margin: 10px 0 18px;
-    }
-
-    .answer__footer {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .answer__form {
-      margin-top: 10px;
-    }
-
-    .answer__form textarea {
-      width: 100%;
-      min-height: 140px;
-      border: 1px solid #222;
-      border-radius: 4px;
-      padding: 10px 12px;
-      background: #fff;
-    }
-
-</style>
-
 <div class="q__page">
 
     <div class="post ">
@@ -107,7 +14,9 @@
             <input class="questions__input" type="number" value="{{question.likes.count}}">
         </div>
         <div class="content content__question">
-            <h2 class="q__title"> {{ questions_page.title }} </h2>
+            <h2 class="q__title"> {{ question.title }} </h2>
+            <h6 class="q__name"> Author: {{ question.author.user.username }} </h6>
+            <span class="text-muted">{{ question.created_at|timesince }} ago </span>
             <div class="q__text"> {{ question.text|linebreaksbr }} </div>
             <div class="tags">
                 <span class="label">Tags:</span>
@@ -130,8 +39,8 @@
         </div>
         <div class="content">
             <div class="meta">
-            <strong>{{ a.author }}</strong>
-            <span class="text-muted">{{ a.created_at|date:"Y-m-d H:i" }}</span>
+            <strong>{{ a.author.user.username }}</strong>
+            <span class="text-muted">{{ a.created_at|timesince }} ago </span>
             </div>
             <div class="q__text">{{ a.text|linebreaksbr }}</div>
         </div>

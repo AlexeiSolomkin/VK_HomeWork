@@ -1,10 +1,11 @@
 from django.urls import path
-from core.views import register, login, settings
+from core.views import signup, login_view, logout_view, profile_edit
 
 app_name = 'core'
 
 urlpatterns = [
-    path('register/', register, name='register'),
-    path('login/', login, name='login'),
-    path('settings/', settings, name='settings'),
+    path('signup/', signup, name='signup'),
+    path('login/', login_view, name='login'),
+    path('logout/', logout_view, name='logout'),
+    path('profile/edit/', profile_edit, name='profile_edit'),
 ]

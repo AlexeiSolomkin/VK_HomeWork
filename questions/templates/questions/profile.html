@@ -1,0 +1,13 @@
+{% extends "questions/base.html" %}
+{% load static %} 
+{% block title %}Profile — {{ block.super }}{% endblock %}
+{% block extra_styles %}
+<link rel="stylesheet" href="{% static 'questions/css/profile.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="main">
+    <h2 class="title" > Forbidden: hidden account</h2>
+</div>
+{% endblock %}

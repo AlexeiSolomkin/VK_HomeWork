@@ -1,37 +1,11 @@
 {% extends "questions/base.html" %}
 {% load static %} 
+{% block title %}New Question — {{ block.super }}{% endblock %}
+{% block extra_styles %}
+<link rel="stylesheet" href="{% static 'questions/css/new_question.css' %}">
+{% endblock %}
 
 {% block content %}
-
-<style>
-
-    .main__question{
-        display: grid;
-        grid-template-columns: 60px minmax(0, 1fr);
-        gap: 10px;
-        padding: 10px;
-    }
-
-    .title{
-        grid-column: 1/-1;
-        text-align: center;
-        margin-bottom: 10px;
-    }
-
-    .main__question .side__text{
-        justify-content: start;
-        margin-left: 5px;
-    }
-
-    .main__question input, .main__question textarea{
-        width: 80%;
-    }
-
-    .main__question .actions{
-        grid-column: 2; 
-    }
-
-</style>
 
 <div class="main__question">
     <h2 class="title" >New Question</h2>

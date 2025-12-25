@@ -1,0 +1,23 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block title %} Settings — {{ block.super }}{% endblock %}
+{% block extra_styles %} 
+<link rel="stylesheet" href="{% static 'core/css/profile_edit.css' %}">
+{% endblock %}
+{% block content %}
+<div class="main__settings">
+<h2>Edit Profile</h2>
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  <fieldset class="">
+    {{ u_form.non_field_errors }}
+    <div>{{ u_form.username.label_tag }} {{ u_form.username }} {{ u_form.username.errors }}</div>
+    <div>{{ u_form.email.label_tag }} {{ u_form.email }} {{ u_form.email.errors }}</div>
+    {{ p_form.non_field_errors }}
+    <div>{{ p_form.avatar.label_tag }} {{ p_form.avatar }} {{ p_form.avatar.errors }}</div>
+    <div>{{ p_form.description.label_tag }} {{ p_form.description }} {{ p_form.description.errors }}</div>
+  </fieldset>
+  <button type="submit">Save</button>
+</form>
+</div>
+{% endblock %}

@@ -1,28 +1,16 @@
-# questions/management/commands/fill_db.py
 from django.core.management.base import BaseCommand
 from django.contrib.auth import get_user_model
-from django.db import transaction
 from django.utils import timezone
-
+from django.contrib.auth.hashers import make_password
 from faker import Faker
 import random
-from itertools import islice
 
-from questions.models import Profile, Tag, Question, Answer, QuestionLike, AnswerLike
+from questions.models import Tag, Question, Answer, QuestionLike, AnswerLike
+from core.models import Profile
 
 
 fake = Faker()
 BATCH = 5000  # размер пачки для bulk_create
-
-
-def chunked(iterable, size):
-    it = iter(iterable)
-    while True:
-        chunk = list(islice(it, size))
-        if not chunk:
-            return
-        yield chunk
-
 
 class Command(BaseCommand):
     help = "Fill DB with test data. Usage: python manage.py fill_db [ratio] [--reset]"
@@ -57,24 +45,22 @@ class Command(BaseCommand):
             Tag.objects.all().delete()
             # Профили можно пересоздать для всех пользователей без профиля
             Profile.objects.all().delete()
-            # Пользователей обычно не трогаем (оставим суперпользователя и т.п.)
+            User.objects.exclude(is_superuser=True).delete()
 
         # 1) Users (быстро: с одним заранее посчитанным хешем пароля)
         self.stdout.write('Создаю пользователей...')
-        from django.contrib.auth.hashers import make_password
         hashed_pwd = make_password('TestPass123!')
 
         users = [
             User(
-                username=f'u_{i}_{fake.unique.pystr(min_chars=4, max_chars=4)}',
+                username=fake.unique.pystr(min_chars=5, max_chars=10),
                 email=fake.unique.email(),
                 password=hashed_pwd,
                 is_active=True,
             )
-            for i in range(n_users)
+            for _ in range(n_users)
         ]
-        for batch in chunked(users, BATCH):
-            User.objects.bulk_create(batch, ignore_conflicts=True)
+        User.objects.bulk_create(users, batch_size=BATCH, ignore_conflicts=True)
 
         # Профили для тех, у кого их ещё нет
         self.stdout.write('Создаю профили...')
@@ -83,26 +69,26 @@ class Command(BaseCommand):
         )
         profiles = [Profile(user_id=uid, description=fake.sentence())
                     for uid in no_profile_ids]
-        for batch in chunked(profiles, BATCH):
-            Profile.objects.bulk_create(batch)
+        Profile.objects.bulk_create(profiles, batch_size=BATCH)
 
         user_ids = list(User.objects.values_list('id', flat=True))
         if not user_ids:
             self.stderr.write('Нет пользователей — прерываю.')
             return
+        
+        profile_ids = list(Profile.objects.values_list('id', flat=True))    # для авторов и лайков
 
         # 2) Tags
         self.stdout.write('Создаю теги...')
-        tags = [Tag(name=f'tag_{i}') for i in range(n_tags)]
-        for batch in chunked(tags, BATCH):
-            Tag.objects.bulk_create(batch, ignore_conflicts=True)
+        tags = [Tag(name=fake.slug()) for _ in range(n_tags)]
+        Tag.objects.bulk_create(tags, batch_size=BATCH, ignore_conflicts=True)
         tag_ids = list(Tag.objects.values_list('id', flat=True))
 
         # 3) Questions
         self.stdout.write('Создаю вопросы...')
         questions = [
             Question(
-                author_id=random.choice(user_ids),
+                author_id=random.choice(profile_ids),
                 title=fake.sentence(nb_words=6),
                 text='\n\n'.join(fake.paragraphs(nb=random.randint(1, 4))),
                 created_at=fake.date_time_between(
@@ -113,9 +99,7 @@ class Command(BaseCommand):
             )
             for _ in range(n_questions)
         ]
-        for batch in chunked(questions, BATCH):
-            Question.objects.bulk_create(batch)
-
+        Question.objects.bulk_create(questions, batch_size=BATCH)
         question_ids = list(Question.objects.values_list('id', flat=True))
 
         # 3.1) Связи Question–Tag (M2M) через through-модель
@@ -127,17 +111,17 @@ class Command(BaseCommand):
             for tid in random.sample(tag_ids, k=k):
                 buffer.append(through(question_id=qid, tag_id=tid))
             if len(buffer) >= BATCH * 5:
-                through.objects.bulk_create(buffer, ignore_conflicts=True)
+                through.objects.bulk_create(buffer, batch_size=BATCH, ignore_conflicts=True)
                 buffer.clear()
         if buffer:
-            through.objects.bulk_create(buffer, ignore_conflicts=True)
+            through.objects.bulk_create(buffer, batch_size=BATCH, ignore_conflicts=True)
 
         # 4) Answers
         self.stdout.write('Создаю ответы...')
-        answers_iter = (
+        answers = (
             Answer(
                 question_id=random.choice(question_ids),
-                author_id=random.choice(user_ids),
+                author_id=random.choice(profile_ids),
                 text='\n'.join(fake.paragraphs(nb=random.randint(1, 3))),
                 created_at=fake.date_time_between(
                     start_date='-365d', end_date='now',
@@ -147,8 +131,7 @@ class Command(BaseCommand):
             )
             for _ in range(n_answers)
         )
-        for batch in chunked(answers_iter, BATCH):
-            Answer.objects.bulk_create(batch)
+        Answer.objects.bulk_create(answers, batch_size=BATCH)
         answer_ids = list(Answer.objects.values_list('id', flat=True))
 
         # 5) Likes (делим на вопросы и ответы, уникальность пары обеспечивает UniqueConstraint)
@@ -161,7 +144,7 @@ class Command(BaseCommand):
             pairs = set()
             # делаем пачку уникальных пар в памяти
             for _ in range(BATCH * 5):
-                pairs.add((random.choice(user_ids), random.choice(question_ids)))
+                pairs.add((random.choice(profile_ids), random.choice(question_ids)))
                 if len(pairs) >= BATCH:
                     break
             objs = [QuestionLike(user_id=u, question_id=q) for u, q in pairs]
@@ -172,7 +155,7 @@ class Command(BaseCommand):
         while created_a < target_a:
             pairs = set()
             for _ in range(BATCH * 5):
-                pairs.add((random.choice(user_ids), random.choice(answer_ids)))
+                pairs.add((random.choice(profile_ids), random.choice(answer_ids)))
                 if len(pairs) >= BATCH:
                     break
             objs = [AnswerLike(user_id=u, answer_id=a) for u, a in pairs]

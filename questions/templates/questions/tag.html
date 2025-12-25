@@ -1,37 +1,11 @@
 {% extends "questions/base.html" %}
 {% load static%} 
+{% block title %}Tag {{tag}} — {{ block.super }}{% endblock %}
+{% block extra_styles %}
+<link rel="stylesheet" href="{% static 'questions/css/tag.css' %}">
+{% endblock %}
 
-{% block header %} {{block.super}}  {% endblock %}
-
-
-            {% block content %}
-
-            <style>
-            .questions__root { 
-                display: flex; 
-                gap: 16px; 
-                padding: 16px 0; 
-            }
-
-            .questions__aside { 
-                flex: 0 0 56px;
-                text-align: center; 
-            }
-
-            .questions__input { 
-                width: 48px; 
-                text-align: center; 
-            }
-
-            .questions__header { 
-                display: block; 
-                font-size: 22px; 
-                line-height: 1.2; 
-                margin-bottom: 6px; 
-            }
-
-            </style>
-            
+{% block content %}
                 <div class="questions__title"> 
                     <h2> Tag: {{ tag }}</h2>
                     <a class="text-decoration-none" href="{% url 'questions:top-questions' %}"> Hot Question</a>
@@ -72,16 +46,16 @@
                 {% if questions_page.paginator.num_pages > 1 %}
                 <div class="questions__pagination">
                     {% if questions_page.has_previous %}
-                    <a href="{% url 'questions:tag' tag=tag %}?page=1" class="d-inline-flex align-items-center justify-content-center border rounded-2 text-decoration-none text-body fw-medium" style="width:36px;height:36px;"> 1 </a>
-                    <a href="{% url 'questions:tag' tag=tag %}?page={{ questions_page.previous_page_number }}" class="d-inline-flex align-items-center justify-content-center border rounded-2 text-decoration-none text-body fw-medium" style="width:36px;height:36px;"> « </a>
+                    <a href="{% url 'questions:tag' tag=tag %}?page=1" class="d-inline-flex align-items-center justify-content-center border rounded-2 text-decoration-none text-body fw-medium" style="width:50px;height:50px;"> 1 </a>
+                    <a href="{% url 'questions:tag' tag=tag %}?page={{ questions_page.previous_page_number }}" class="d-inline-flex align-items-center justify-content-center border rounded-2 text-decoration-none text-body fw-medium" style="width:50px;height:50px;"> « </a>
                     {% endif %}
                     
-                    <a href="#" class="d-inline-flex align-items-center justify-content-center border rounded-2 text-decoration-none text-body" style="width:36px;height:36px;">{{ questions_page.number }}</a>
+                    <a href="#" class="d-inline-flex align-items-center justify-content-center border rounded-2 text-decoration-none text-body" style="width:50px;height:50px;">{{ questions_page.number }}</a>
                     
                     {% if questions_page.has_next %}
-                    <a href="{% url 'questions:tag' tag=tag %}?page={{ questions_page.next_page_number }}" class="d-inline-flex align-items-center justify-content-center border rounded-2 text-decoration-none text-body fw-medium" style="width:36px;height:36px;"> » </a>
-                    <a href="{% url 'questions:tag' tag=tag %}?page={{ questions_page.paginator.num_pages }}" class="d-inline-flex align-items-center justify-content-center border rounded-2 text-decoration-none text-body fw-medium" style="width:36px;height:36px;"> {{ questions_page.paginator.num_pages }} </a>
+                    <a href="{% url 'questions:tag' tag=tag %}?page={{ questions_page.next_page_number }}" class="d-inline-flex align-items-center justify-content-center border rounded-2 text-decoration-none text-body fw-medium" style="width:50px;height:50px;"> » </a>
+                    <a href="{% url 'questions:tag' tag=tag %}?page={{ questions_page.paginator.num_pages }}" class="d-inline-flex align-items-center justify-content-center border rounded-2 text-decoration-none text-body fw-medium" style="width:50px;height:50px;"> {{ questions_page.paginator.num_pages }} </a>
                     {% endif %}
                 </div>
                 {% endif %}
-            {% endblock %}
+{% endblock %}

@@ -1,0 +1,93 @@
+
+    .q__page {
+
+      margin: 0 24px;
+    }
+
+    .q__title {
+      margin: 6px 0 12px;
+    }
+
+    .post {
+      display: grid;
+      grid-template-columns: 70px 1fr; 
+      gap: 12px;
+    }
+
+    .left {
+      display: grid;
+      grid-template-rows: 64px auto;
+      align-content: start;
+      gap: 10px;
+      width: 70px;
+    }
+
+    .avatar {
+      width: 50px;
+      height: 50px;
+      border: 2px solid #222;
+      border-radius: 4px;
+      align-self: center;
+    }
+
+    .content {
+      border: 1px solid #222;
+      border-radius: 4px;
+      padding: 12px 14px;
+      background: #fff;
+    }
+
+    .content__question {
+      border: none;
+      padding: 0;
+      background: transparent;
+    }
+
+    .q__text {
+      margin: 8px 0 12px;
+      line-height: 1.45;
+    }
+
+    .hr {
+      height: 2px;
+      background: #222;
+      opacity: .2; /* прозрачность */
+      margin: 16px 0;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .tags .label{ 
+      margin-right: 6px;
+    }
+
+    .answers {
+      display: grid;
+      gap: 14px;
+      margin: 10px 0 18px;
+    }
+
+    .answer__footer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .answer__form {
+      margin-top: 10px;
+    }
+
+    .answer__form textarea {
+      width: 100%;
+      min-height: 140px;
+      border: 1px solid #222;
+      border-radius: 4px;
+      padding: 10px 12px;
+      background: #fff;
+    }

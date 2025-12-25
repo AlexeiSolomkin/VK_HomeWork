@@ -1,0 +1,72 @@
+.main__signup{
+  max-width: 520px;
+  margin: 36px auto;
+  padding: 24px 24px 28px;
+  background: #fff;
+  border: 1px solid #e9e9e9;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.04);
+}
+
+.main__signup h2{
+  text-align: center;
+  margin: 0 0 18px;
+}
+
+.main__signup form > div{
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  column-gap: 16px;
+  row-gap: 6px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.main__signup label{
+  font-weight: 600;
+  text-align: right;
+}
+
+.main__signup input[type="text"],
+.main__signup input[type="email"],
+.main__signup input[type="password"],
+.main__signup textarea,
+.main__signup select{
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #d7d7d7;
+  border-radius: 6px;
+  background: #fff;
+  font: inherit;
+}
+
+.main__signup .errorlist{
+  grid-column: 2 / -1;
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  color: #b30000;
+  font-size: 0.92rem;
+}
+
+.main__signup button[type="submit"]{
+  display: block;
+  margin: 16px auto 0;
+  background: #1976d2;
+  color: #fff;
+  border: 0;
+  border-radius: 6px;
+  padding: 8px 18px;
+  cursor: pointer;
+}
+
+.main__signup button[type="submit"]:hover{ background: #145ea7; }
+
+@media (max-width: 780px){
+  .main__signup form > div{
+    grid-template-columns: 1fr;
+  }
+  .main__signup label{
+    text-align: left;
+  }
+}

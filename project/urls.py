@@ -24,6 +24,7 @@ from django.conf.urls.static import static
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('', index, name='index'),
     path('questions/', include('questions.urls', namespace ='questions')),
     path('core/', include('core.urls', namespace ='core')),
 ] + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)

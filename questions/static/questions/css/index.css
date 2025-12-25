@@ -1,0 +1,23 @@
+
+            .questions__root { 
+                display: flex; 
+                gap: 16px; 
+                padding: 16px 0; 
+            }
+
+            .questions__aside { 
+                flex: 0 0 56px;
+                text-align: center; 
+            }
+
+            .questions__input { 
+                width: 48px; 
+                text-align: center; 
+            }
+
+            .questions__header { 
+                display: block; 
+                font-size: 22px; 
+                line-height: 1.2; 
+                margin-bottom: 6px; 
+            }
